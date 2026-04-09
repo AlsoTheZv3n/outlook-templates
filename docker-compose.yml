@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: otm-backend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    volumes:
+      - db-data:/app/data
+    networks:
+      - internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=/api
+    container_name: otm-frontend
+    restart: unless-stopped
+    networks:
+      - internal
+    depends_on:
+      - backend
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: otm-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    networks:
+      - internal
+    depends_on:
+      - backend
+      - frontend
+
+volumes:
+  db-data:
+
+networks:
+  internal:
+    driver: bridge

@@ -1,0 +1,56 @@
+# ─── Dependencies ───────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ─── Build outputs ──────────────────────────
+dist/
+build/
+out/
+
+# ─── Database ───────────────────────────────
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ─── Environment ────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+
+# ─── Logs ───────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── OS ─────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# ─── IDEs ───────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── Misc ───────────────────────────────────
+*.orig
+*.bak
+.cache/
+coverage/
+
+# ─── Generated .oft templates (test artifacts) ──────────────
+# Keep the templates/ directory in repo (with .gitkeep) but
+# not the generated binary files.
+templates/*.oft
+!templates/.gitkeep
